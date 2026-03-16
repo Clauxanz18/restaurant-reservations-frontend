@@ -1,0 +1,47 @@
+<div class="landing-page">
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1 class="restaurant-name">{{ restaurant?.name || 'Our Restaurant' }}</h1>
+      <p class="tagline">Experience unforgettable dining</p>
+      <button mat-raised-button color="accent" class="cta-button" routerLink="/reserve">
+        <mat-icon>restaurant</mat-icon>
+        Reserve a Table
+      </button>
+    </div>
+  </section>
+
+  <!-- Info Section -->
+  <section class="info-section" *ngIf="restaurant">
+    <div class="info-cards">
+      <mat-card class="info-card">
+        <mat-card-content>
+          <mat-icon class="info-icon">schedule</mat-icon>
+          <h3>Hours</h3>
+          <p>{{ restaurant.openingTime }} - {{ restaurant.closingTime }}</p>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="info-card">
+        <mat-card-content>
+          <mat-icon class="info-icon">location_on</mat-icon>
+          <h3>Location</h3>
+          <p>{{ restaurant.address }}</p>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="info-card">
+        <mat-card-content>
+          <mat-icon class="info-icon">phone</mat-icon>
+          <h3>Contact</h3>
+          <p>{{ restaurant.phone }}</p>
+          <p *ngIf="restaurant.email">{{ restaurant.email }}</p>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </section>
+
+  <div class="loading" *ngIf="!restaurant">
+    <mat-spinner diameter="48"></mat-spinner>
+  </div>
+</div>

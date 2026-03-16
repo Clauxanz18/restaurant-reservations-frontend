@@ -1,7 +1,10 @@
 import { NgModule } from '@angular/core';
+import { SharedModule } from '../shared/shared.module';
 import { PublicRoutingModule } from './public-routing.module';
+import { LandingComponent } from './landing/landing.component';
 
 @NgModule({
-  imports: [PublicRoutingModule]
+  declarations: [LandingComponent],
+  imports: [SharedModule, PublicRoutingModule]
 })
 export class PublicModule {}
