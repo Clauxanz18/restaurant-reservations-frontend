@@ -1,0 +1,146 @@
+<div class="reservation-page">
+  <div class="reservation-header">
+    <h1>Reserve a Table</h1>
+    <p>Choose your date, pick a time, and you're all set.</p>
+  </div>
+
+  <mat-stepper linear #stepper class="reservation-stepper">
+    <!-- Step 1: Date & Party Size -->
+    <mat-step [stepControl]="datePartyForm">
+      <ng-template matStepLabel>Date & Party</ng-template>
+      <form [formGroup]="datePartyForm" class="step-content">
+        <h2>When are you coming?</h2>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Date</mat-label>
+            <input matInput [matDatepicker]="picker" formControlName="date" [min]="today" readonly>
+            <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+            <mat-error *ngIf="datePartyForm.get('date')?.hasError('required')">Date is required</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Party Size</mat-label>
+            <mat-select formControlName="partySize">
+              <mat-option *ngFor="let size of partySizes" [value]="size">
+                {{ size }} {{ size === 1 ? 'guest' : 'guests' }}
+              </mat-option>
+            </mat-select>
+            <mat-error *ngIf="datePartyForm.get('partySize')?.hasError('required')">Party size is required</mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="step-actions">
+          <button mat-raised-button color="primary" matStepperNext (click)="loadSlots()"
+                  [disabled]="datePartyForm.invalid">
+            Find Available Times
+            <mat-icon>arrow_forward</mat-icon>
+          </button>
+        </div>
+      </form>
+    </mat-step>
+
+    <!-- Step 2: Choose Time Slot -->
+    <mat-step [stepControl]="slotForm">
+      <ng-template matStepLabel>Choose Time</ng-template>
+      <div class="step-content">
+        <h2>Pick your time</h2>
+
+        <div *ngIf="loadingSlots" class="loading-container">
+          <mat-spinner diameter="48"></mat-spinner>
+          <p>Finding available tables...</p>
+        </div>
+
+        <div *ngIf="!loadingSlots && availableSlots.length === 0" class="no-slots">
+          <mat-icon class="no-slots-icon">event_busy</mat-icon>
+          <p>No tables available for this date and party size. Try a different date?</p>
+          <button mat-stroked-button matStepperPrevious color="primary">
+            <mat-icon>arrow_back</mat-icon>
+            Go Back
+          </button>
+        </div>
+
+        <div *ngIf="!loadingSlots && availableSlots.length > 0" class="slots-container">
+          <div *ngFor="let group of groupedSlots" class="time-group">
+            <h3 class="time-label">{{ group.time }}</h3>
+            <div class="slot-grid">
+              <button *ngFor="let slot of group.slots"
+                      mat-raised-button
+                      class="slot-card"
+                      [class.selected]="selectedSlot === slot"
+                      (click)="selectSlot(slot)">
+                <span class="slot-table">Table {{ slot.tableNumber }}</span>
+                <span class="slot-section">{{ slot.sectionName }}</span>
+                <span class="slot-capacity">
+                  <mat-icon inline>people</mat-icon> Up to {{ slot.capacity }}
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <div class="step-actions">
+            <button mat-stroked-button matStepperPrevious>
+              <mat-icon>arrow_back</mat-icon>
+              Back
+            </button>
+            <button mat-raised-button color="primary" matStepperNext [disabled]="slotForm.invalid">
+              Continue
+              <mat-icon>arrow_forward</mat-icon>
+            </button>
+          </div>
+        </div>
+      </div>
+    </mat-step>
+
+    <!-- Step 3: Your Details -->
+    <mat-step [stepControl]="detailsForm">
+      <ng-template matStepLabel>Your Details</ng-template>
+      <form [formGroup]="detailsForm" class="step-content" (ngSubmit)="submitReservation()">
+        <h2>Almost there!</h2>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Full Name</mat-label>
+          <input matInput formControlName="guestName" placeholder="John Doe">
+          <mat-icon matPrefix>person</mat-icon>
+          <mat-error *ngIf="detailsForm.get('guestName')?.hasError('required')">Name is required</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Email</mat-label>
+          <input matInput formControlName="guestEmail" type="email" placeholder="john@example.com">
+          <mat-icon matPrefix>email</mat-icon>
+          <mat-error *ngIf="detailsForm.get('guestEmail')?.hasError('required')">Email is required</mat-error>
+          <mat-error *ngIf="detailsForm.get('guestEmail')?.hasError('email')">Please enter a valid email</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Phone</mat-label>
+          <input matInput formControlName="guestPhone" placeholder="(555) 123-4567">
+          <mat-icon matPrefix>phone</mat-icon>
+          <mat-error *ngIf="detailsForm.get('guestPhone')?.hasError('required')">Phone is required</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Special Requests</mat-label>
+          <textarea matInput formControlName="specialRequests" rows="3"
+                    placeholder="Any dietary restrictions, celebrations, seating preferences..."></textarea>
+          <mat-icon matPrefix>notes</mat-icon>
+        </mat-form-field>
+
+        <div class="step-actions">
+          <button mat-stroked-button matStepperPrevious type="button">
+            <mat-icon>arrow_back</mat-icon>
+            Back
+          </button>
+          <button mat-raised-button color="primary" type="submit"
+                  [disabled]="detailsForm.invalid || submitting">
+            <mat-spinner *ngIf="submitting" diameter="20" class="inline-spinner"></mat-spinner>
+            <span *ngIf="!submitting">Confirm Reservation</span>
+            <span *ngIf="submitting">Submitting...</span>
+          </button>
+        </div>
+      </form>
+    </mat-step>
+  </mat-stepper>
+</div>

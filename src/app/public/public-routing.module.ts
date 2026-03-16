@@ -1,10 +1,11 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { LandingComponent } from './landing/landing.component';
+import { ReservationComponent } from './reservation/reservation.component';
 
 const routes: Routes = [
   { path: '', component: LandingComponent },
-  // reservation and confirmation routes will be added in later tasks
+  { path: 'reserve', component: ReservationComponent },
 ];
 
 @NgModule({
