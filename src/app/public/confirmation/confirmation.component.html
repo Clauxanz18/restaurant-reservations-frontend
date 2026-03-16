@@ -1,0 +1,105 @@
+<div class="confirmation-page">
+  <!-- Loading -->
+  <div *ngIf="loading" class="loading-container">
+    <mat-spinner diameter="48"></mat-spinner>
+    <p>Looking up your reservation...</p>
+  </div>
+
+  <!-- Reservation Found -->
+  <mat-card *ngIf="!loading && reservation" class="confirmation-card">
+    <div class="success-header">
+      <mat-icon class="checkmark-icon">check_circle</mat-icon>
+      <h1>Reservation {{ reservation.status === 'CANCELLED' ? 'Cancelled' : 'Confirmed' }}</h1>
+    </div>
+
+    <mat-card-content>
+      <div class="confirmation-code">
+        <span class="code-label">Confirmation Code</span>
+        <span class="code-value">{{ reservation.confirmationCode }}</span>
+      </div>
+
+      <div class="details-grid">
+        <div class="detail-item">
+          <mat-icon>calendar_today</mat-icon>
+          <div>
+            <span class="detail-label">Date</span>
+            <span class="detail-value">{{ reservation.reservationDate }}</span>
+          </div>
+        </div>
+
+        <div class="detail-item">
+          <mat-icon>schedule</mat-icon>
+          <div>
+            <span class="detail-label">Time</span>
+            <span class="detail-value">{{ reservation.reservationTime }}</span>
+          </div>
+        </div>
+
+        <div class="detail-item">
+          <mat-icon>people</mat-icon>
+          <div>
+            <span class="detail-label">Party Size</span>
+            <span class="detail-value">{{ reservation.partySize }} {{ reservation.partySize === 1 ? 'guest' : 'guests' }}</span>
+          </div>
+        </div>
+
+        <div class="detail-item">
+          <mat-icon>person</mat-icon>
+          <div>
+            <span class="detail-label">Guest</span>
+            <span class="detail-value">{{ reservation.guestName }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="status-row">
+        <span class="status-label">Status:</span>
+        <app-status-badge [status]="reservation.status"></app-status-badge>
+      </div>
+
+      <div *ngIf="reservation.specialRequests" class="special-requests">
+        <mat-icon>notes</mat-icon>
+        <div>
+          <span class="detail-label">Special Requests</span>
+          <span class="detail-value">{{ reservation.specialRequests }}</span>
+        </div>
+      </div>
+    </mat-card-content>
+
+    <mat-card-actions *ngIf="reservation.status !== 'CANCELLED' && reservation.status !== 'COMPLETED'">
+      <button mat-raised-button color="warn" (click)="cancelReservation()">
+        <mat-icon>cancel</mat-icon>
+        Cancel Reservation
+      </button>
+    </mat-card-actions>
+  </mat-card>
+
+  <!-- Not Found / Lookup Form -->
+  <mat-card *ngIf="!loading && !reservation" class="lookup-card">
+    <div class="lookup-header">
+      <mat-icon class="search-icon">search</mat-icon>
+      <h1>Find Your Reservation</h1>
+      <p *ngIf="notFound" class="not-found-message">
+        Reservation not found. Please check your confirmation code and try again.
+      </p>
+      <p *ngIf="!notFound">Enter your confirmation code to view your reservation details.</p>
+    </div>
+
+    <mat-card-content>
+      <div class="lookup-form">
+        <mat-form-field appearance="outline" class="lookup-field">
+          <mat-label>Confirmation Code</mat-label>
+          <input matInput [(ngModel)]="lookupCode" placeholder="e.g. ABC123"
+                 (keyup.enter)="searchReservation()">
+          <mat-icon matPrefix>confirmation_number</mat-icon>
+        </mat-form-field>
+
+        <button mat-raised-button color="primary" (click)="searchReservation()"
+                [disabled]="!lookupCode.trim()">
+          <mat-icon>search</mat-icon>
+          Look Up
+        </button>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>
