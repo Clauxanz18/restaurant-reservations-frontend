@@ -1,0 +1,71 @@
+<h2 mat-dialog-title>{{ isEdit ? 'Edit Reservation' : 'New Reservation' }}</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="form" class="dialog-form">
+    <mat-form-field appearance="outline">
+      <mat-label>Date</mat-label>
+      <input matInput [matDatepicker]="picker" formControlName="reservationDate">
+      <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+      <mat-datepicker #picker></mat-datepicker>
+      <mat-error *ngIf="form.get('reservationDate')?.hasError('required')">Date is required</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Time (HH:mm)</mat-label>
+      <input matInput formControlName="reservationTime" placeholder="18:30">
+      <mat-error *ngIf="form.get('reservationTime')?.hasError('required')">Time is required</mat-error>
+      <mat-error *ngIf="form.get('reservationTime')?.hasError('pattern')">Use HH:mm format</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Party Size</mat-label>
+      <mat-select formControlName="partySize">
+        <mat-option *ngFor="let size of partySizes" [value]="size">{{ size }}</mat-option>
+      </mat-select>
+      <mat-error *ngIf="form.get('partySize')?.hasError('required')">Party size is required</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Guest Name</mat-label>
+      <input matInput formControlName="guestName">
+      <mat-error *ngIf="form.get('guestName')?.hasError('required')">Guest name is required</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Phone</mat-label>
+      <input matInput formControlName="guestPhone">
+      <mat-error *ngIf="form.get('guestPhone')?.hasError('required')">Phone is required</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Email</mat-label>
+      <input matInput formControlName="guestEmail" type="email">
+      <mat-error *ngIf="form.get('guestEmail')?.hasError('required')">Email is required</mat-error>
+      <mat-error *ngIf="form.get('guestEmail')?.hasError('email')">Invalid email format</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Table</mat-label>
+      <mat-select formControlName="tableId">
+        <mat-option *ngIf="loadingTables" disabled>Loading tables...</mat-option>
+        <mat-option *ngFor="let table of tables" [value]="table.id">
+          Table {{ table.tableNumber }} (Capacity: {{ table.capacity }})
+        </mat-option>
+      </mat-select>
+      <mat-error *ngIf="form.get('tableId')?.hasError('required')">Table is required</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Special Requests</mat-label>
+      <textarea matInput formControlName="specialRequests" rows="3"></textarea>
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="cancel()" [disabled]="saving">Cancel</button>
+  <button mat-raised-button color="primary" (click)="save()" [disabled]="saving || form.invalid">
+    <mat-spinner *ngIf="saving" diameter="20" class="button-spinner"></mat-spinner>
+    {{ saving ? 'Saving...' : (isEdit ? 'Update' : 'Create') }}
+  </button>
+</mat-dialog-actions>

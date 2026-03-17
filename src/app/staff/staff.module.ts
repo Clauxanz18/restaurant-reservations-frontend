@@ -7,6 +7,8 @@ import { StaffLayoutComponent } from './staff-layout/staff-layout.component';
 import { DashboardComponent } from './dashboard/dashboard.component';
 import { CalendarViewComponent } from './dashboard/calendar-view/calendar-view.component';
 import { ListViewComponent } from './dashboard/list-view/list-view.component';
+import { ReservationsComponent } from './reservations/reservations.component';
+import { ReservationDialogComponent } from './reservations/reservation-dialog/reservation-dialog.component';
 
 @NgModule({
   declarations: [
@@ -14,7 +16,9 @@ import { ListViewComponent } from './dashboard/list-view/list-view.component';
     StaffLayoutComponent,
     DashboardComponent,
     CalendarViewComponent,
-    ListViewComponent
+    ListViewComponent,
+    ReservationsComponent,
+    ReservationDialogComponent
   ],
   imports: [
     SharedModule,

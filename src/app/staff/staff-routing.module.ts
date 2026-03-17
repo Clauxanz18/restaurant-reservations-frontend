@@ -3,6 +3,7 @@ import { RouterModule, Routes } from '@angular/router';
 import { LoginComponent } from './login/login.component';
 import { StaffLayoutComponent } from './staff-layout/staff-layout.component';
 import { DashboardComponent } from './dashboard/dashboard.component';
+import { ReservationsComponent } from './reservations/reservations.component';
 import { authGuard } from '../core/guards/auth.guard';
 
 const routes: Routes = [
@@ -13,8 +14,8 @@ const routes: Routes = [
     canActivate: [authGuard],
     children: [
       { path: 'dashboard', component: DashboardComponent },
+      { path: 'reservations', component: ReservationsComponent },
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' }
-      // More child routes will be added in later tasks
     ]
   }
 ];

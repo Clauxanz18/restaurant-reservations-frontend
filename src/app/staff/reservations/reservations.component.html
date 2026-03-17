@@ -1,0 +1,126 @@
+<div class="reservations-page">
+  <div class="page-header">
+    <h2>Reservations</h2>
+    <button mat-raised-button color="primary" (click)="openCreateDialog()">
+      <mat-icon>add</mat-icon>
+      New Reservation
+    </button>
+  </div>
+
+  <div class="filters">
+    <mat-form-field appearance="outline" class="filter-field">
+      <mat-label>Filter by Date</mat-label>
+      <input matInput [matDatepicker]="datePicker" [(ngModel)]="filterDate" (dateChange)="onFilterChange()">
+      <mat-datepicker-toggle matIconSuffix [for]="datePicker"></mat-datepicker-toggle>
+      <mat-datepicker #datePicker></mat-datepicker>
+      <button *ngIf="filterDate" matSuffix mat-icon-button (click)="filterDate = null; onFilterChange()">
+        <mat-icon>close</mat-icon>
+      </button>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="filter-field">
+      <mat-label>Filter by Status</mat-label>
+      <mat-select [(value)]="filterStatus" (selectionChange)="onFilterChange()">
+        <mat-option *ngFor="let opt of statusOptions" [value]="opt.value">
+          {{ opt.label }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <div class="table-container" *ngIf="!loading; else spinner">
+    <table mat-table [dataSource]="reservations" class="reservations-table">
+      <!-- Guest Name -->
+      <ng-container matColumnDef="guestName">
+        <th mat-header-cell *matHeaderCellDef>Guest Name</th>
+        <td mat-cell *matCellDef="let r">{{ r.guestName }}</td>
+      </ng-container>
+
+      <!-- Guest Email -->
+      <ng-container matColumnDef="guestEmail">
+        <th mat-header-cell *matHeaderCellDef>Email</th>
+        <td mat-cell *matCellDef="let r">{{ r.guestEmail }}</td>
+      </ng-container>
+
+      <!-- Guest Phone -->
+      <ng-container matColumnDef="guestPhone">
+        <th mat-header-cell *matHeaderCellDef>Phone</th>
+        <td mat-cell *matCellDef="let r">{{ r.guestPhone }}</td>
+      </ng-container>
+
+      <!-- Party Size -->
+      <ng-container matColumnDef="partySize">
+        <th mat-header-cell *matHeaderCellDef>Party Size</th>
+        <td mat-cell *matCellDef="let r">
+          <mat-icon class="inline-icon">group</mat-icon>
+          {{ r.partySize }}
+        </td>
+      </ng-container>
+
+      <!-- Reservation Date -->
+      <ng-container matColumnDef="reservationDate">
+        <th mat-header-cell *matHeaderCellDef>Date</th>
+        <td mat-cell *matCellDef="let r">{{ r.reservationDate }}</td>
+      </ng-container>
+
+      <!-- Reservation Time -->
+      <ng-container matColumnDef="reservationTime">
+        <th mat-header-cell *matHeaderCellDef>Time</th>
+        <td mat-cell *matCellDef="let r">{{ r.reservationTime }}</td>
+      </ng-container>
+
+      <!-- Status -->
+      <ng-container matColumnDef="status">
+        <th mat-header-cell *matHeaderCellDef>Status</th>
+        <td mat-cell *matCellDef="let r">
+          <app-status-badge [status]="r.status"></app-status-badge>
+        </td>
+      </ng-container>
+
+      <!-- Actions -->
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef>Actions</th>
+        <td mat-cell *matCellDef="let r">
+          <button mat-icon-button matTooltip="Edit" (click)="openEditDialog(r)">
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button mat-icon-button [matMenuTriggerFor]="statusMenu"
+                  *ngIf="getTransitions(r.status).length > 0"
+                  matTooltip="Change Status">
+            <mat-icon>more_vert</mat-icon>
+          </button>
+          <mat-menu #statusMenu="matMenu">
+            <button mat-menu-item *ngFor="let t of getTransitions(r.status)"
+                    (click)="updateStatus(r, t.newStatus)">
+              <mat-icon>{{ t.icon }}</mat-icon>
+              <span>{{ t.label }}</span>
+            </button>
+          </mat-menu>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+
+    <div class="empty-state" *ngIf="reservations.length === 0">
+      <mat-icon>search_off</mat-icon>
+      <p>No reservations found</p>
+    </div>
+  </div>
+
+  <ng-template #spinner>
+    <div class="loading-container">
+      <mat-spinner diameter="48"></mat-spinner>
+    </div>
+  </ng-template>
+
+  <mat-paginator
+    [length]="totalElements"
+    [pageSize]="pageSize"
+    [pageIndex]="pageIndex"
+    [pageSizeOptions]="[10, 20, 50]"
+    showFirstLastButtons
+    (page)="onPageChange($event)">
+  </mat-paginator>
+</div>
