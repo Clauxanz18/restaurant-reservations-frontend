@@ -1,0 +1,32 @@
+<div class="calendar-container" [style.height.px]="containerHeight">
+  <!-- Time grid lines -->
+  <div class="time-row" *ngFor="let slot of timeSlots; let i = index"
+       [style.top.px]="i * 80">
+    <div class="time-label">{{ slot.label }}</div>
+    <div class="time-line"></div>
+  </div>
+
+  <!-- Reservation blocks -->
+  <div class="reservation-block"
+       *ngFor="let item of positionedReservations"
+       [style.top.px]="item.top"
+       [style.height.px]="item.height"
+       [style.backgroundColor]="item.bgColor"
+       [style.color]="item.textColor"
+       [style.borderLeftColor]="item.textColor"
+       (click)="onBlockClick(item.reservation)">
+    <div class="block-content">
+      <strong>{{ item.reservation.guestName }}</strong>
+      <span class="block-details">
+        {{ item.reservation.partySize }} guests &middot;
+        {{ item.reservation.reservationTime }} - {{ item.reservation.endTime }}
+      </span>
+    </div>
+  </div>
+
+  <!-- Empty state -->
+  <div class="empty-state" *ngIf="positionedReservations.length === 0">
+    <mat-icon>event_busy</mat-icon>
+    <p>No reservations for this date</p>
+  </div>
+</div>

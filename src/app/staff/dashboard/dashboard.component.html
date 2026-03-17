@@ -1,0 +1,48 @@
+<div class="dashboard-header">
+  <div class="date-nav">
+    <mat-form-field appearance="outline" class="date-picker">
+      <mat-label>Date</mat-label>
+      <input matInput [matDatepicker]="picker" [value]="selectedDate"
+             (dateChange)="onDateChange($event.value!)" readonly>
+      <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+      <mat-datepicker #picker></mat-datepicker>
+    </mat-form-field>
+
+    <button mat-stroked-button (click)="onDateChange(today())" class="today-button">
+      Today
+    </button>
+  </div>
+
+  <mat-button-toggle-group [(value)]="viewMode" class="view-toggle">
+    <mat-button-toggle value="calendar">
+      <mat-icon>calendar_view_day</mat-icon>
+      Calendar
+    </mat-button-toggle>
+    <mat-button-toggle value="list">
+      <mat-icon>list</mat-icon>
+      List
+    </mat-button-toggle>
+  </mat-button-toggle-group>
+</div>
+
+<div class="dashboard-content">
+  <div *ngIf="loading" class="loading-container">
+    <mat-spinner diameter="40"></mat-spinner>
+  </div>
+
+  <ng-container *ngIf="!loading">
+    <app-calendar-view
+      *ngIf="viewMode === 'calendar'"
+      [reservations]="reservations"
+      [openingTime]="openingTime"
+      [closingTime]="closingTime"
+      (reservationClick)="onReservationClick($event)">
+    </app-calendar-view>
+
+    <app-list-view
+      *ngIf="viewMode === 'list'"
+      [reservations]="reservations"
+      (refreshRequested)="loadReservations()">
+    </app-list-view>
+  </ng-container>
+</div>
