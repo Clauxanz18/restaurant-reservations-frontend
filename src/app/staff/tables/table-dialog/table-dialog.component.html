@@ -1,0 +1,36 @@
+<h2 mat-dialog-title>{{ isEdit ? 'Edit Table' : 'Add Table' }}</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="form" class="dialog-form">
+    <mat-form-field appearance="outline">
+      <mat-label>Table Number</mat-label>
+      <input matInput formControlName="tableNumber">
+      <mat-error *ngIf="form.get('tableNumber')?.hasError('required')">Table number is required</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Section</mat-label>
+      <mat-select formControlName="sectionId">
+        <mat-option *ngFor="let s of data.sections" [value]="s.id">{{ s.name }}</mat-option>
+      </mat-select>
+      <mat-error *ngIf="form.get('sectionId')?.hasError('required')">Section is required</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Capacity</mat-label>
+      <input matInput type="number" formControlName="capacity" min="1">
+      <mat-error *ngIf="form.get('capacity')?.hasError('required')">Capacity is required</mat-error>
+      <mat-error *ngIf="form.get('capacity')?.hasError('min')">Must be at least 1</mat-error>
+    </mat-form-field>
+
+    <mat-slide-toggle formControlName="isActive" color="primary">Active</mat-slide-toggle>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="cancel()" [disabled]="saving">Cancel</button>
+  <button mat-raised-button color="primary" (click)="save()" [disabled]="saving || form.invalid">
+    <mat-spinner *ngIf="saving" diameter="20" class="button-spinner"></mat-spinner>
+    {{ saving ? 'Saving...' : (isEdit ? 'Update' : 'Create') }}
+  </button>
+</mat-dialog-actions>

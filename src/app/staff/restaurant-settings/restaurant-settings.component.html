@@ -1,0 +1,78 @@
+<div class="settings-page">
+  <h2>Restaurant Settings</h2>
+
+  <div class="loading-container" *ngIf="loading">
+    <mat-spinner diameter="48"></mat-spinner>
+  </div>
+
+  <mat-card *ngIf="!loading" class="settings-card">
+    <mat-card-content>
+      <form [formGroup]="form" class="settings-form">
+        <mat-form-field appearance="outline">
+          <mat-label>Restaurant Name</mat-label>
+          <input matInput formControlName="name">
+          <mat-error *ngIf="form.get('name')?.hasError('required')">Name is required</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Address</mat-label>
+          <input matInput formControlName="address">
+          <mat-error *ngIf="form.get('address')?.hasError('required')">Address is required</mat-error>
+        </mat-form-field>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline">
+            <mat-label>Phone</mat-label>
+            <input matInput formControlName="phone">
+            <mat-error *ngIf="form.get('phone')?.hasError('required')">Phone is required</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Email</mat-label>
+            <input matInput formControlName="email" type="email">
+            <mat-error *ngIf="form.get('email')?.hasError('required')">Email is required</mat-error>
+            <mat-error *ngIf="form.get('email')?.hasError('email')">Invalid email</mat-error>
+          </mat-form-field>
+        </div>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Timezone</mat-label>
+          <mat-select formControlName="timezone">
+            <mat-option *ngFor="let tz of timezones" [value]="tz">{{ tz }}</mat-option>
+          </mat-select>
+          <mat-error *ngIf="form.get('timezone')?.hasError('required')">Timezone is required</mat-error>
+        </mat-form-field>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline">
+            <mat-label>Opening Time (HH:mm)</mat-label>
+            <input matInput formControlName="openingTime" placeholder="09:00">
+            <mat-error *ngIf="form.get('openingTime')?.hasError('required')">Required</mat-error>
+            <mat-error *ngIf="form.get('openingTime')?.hasError('pattern')">Use HH:mm format</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Closing Time (HH:mm)</mat-label>
+            <input matInput formControlName="closingTime" placeholder="22:00">
+            <mat-error *ngIf="form.get('closingTime')?.hasError('required')">Required</mat-error>
+            <mat-error *ngIf="form.get('closingTime')?.hasError('pattern')">Use HH:mm format</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Default Reservation Duration (min)</mat-label>
+            <input matInput type="number" formControlName="defaultReservationDuration">
+            <mat-error *ngIf="form.get('defaultReservationDuration')?.hasError('required')">Required</mat-error>
+            <mat-error *ngIf="form.get('defaultReservationDuration')?.hasError('min')">Min 15 minutes</mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="form-actions">
+          <button mat-raised-button color="primary" (click)="save()" [disabled]="saving || form.invalid">
+            <mat-spinner *ngIf="saving" diameter="20" class="button-spinner"></mat-spinner>
+            {{ saving ? 'Saving...' : 'Save Settings' }}
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

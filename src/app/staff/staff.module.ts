@@ -9,6 +9,11 @@ import { CalendarViewComponent } from './dashboard/calendar-view/calendar-view.c
 import { ListViewComponent } from './dashboard/list-view/list-view.component';
 import { ReservationsComponent } from './reservations/reservations.component';
 import { ReservationDialogComponent } from './reservations/reservation-dialog/reservation-dialog.component';
+import { RestaurantSettingsComponent } from './restaurant-settings/restaurant-settings.component';
+import { SectionsComponent } from './sections/sections.component';
+import { SectionDialogComponent } from './sections/section-dialog/section-dialog.component';
+import { TablesComponent } from './tables/tables.component';
+import { TableDialogComponent } from './tables/table-dialog/table-dialog.component';
 
 @NgModule({
   declarations: [
@@ -18,7 +23,12 @@ import { ReservationDialogComponent } from './reservations/reservation-dialog/re
     CalendarViewComponent,
     ListViewComponent,
     ReservationsComponent,
-    ReservationDialogComponent
+    ReservationDialogComponent,
+    RestaurantSettingsComponent,
+    SectionsComponent,
+    SectionDialogComponent,
+    TablesComponent,
+    TableDialogComponent
   ],
   imports: [
     SharedModule,
