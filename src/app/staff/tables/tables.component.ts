@@ -37,10 +37,10 @@ export class TablesComponent implements OnInit {
 
   loadSections(): void {
     this.sectionService.getAll().subscribe({
-      next: (sections) => {
-        this.sections = sections;
+      next: (page) => {
+        this.sections = page.content;
         this.sectionMap.clear();
-        sections.forEach(s => this.sectionMap.set(s.id, s.name));
+        this.sections.forEach(s => this.sectionMap.set(s.id, s.name));
       }
     });
   }
@@ -48,8 +48,8 @@ export class TablesComponent implements OnInit {
   loadTables(): void {
     this.loading = true;
     this.tableService.getAll().subscribe({
-      next: (tables) => {
-        this.tables = tables;
+      next: (page) => {
+        this.tables = page.content;
         this.applyFilter();
         this.loading = false;
       },

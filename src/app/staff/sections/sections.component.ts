@@ -30,8 +30,8 @@ export class SectionsComponent implements OnInit {
   loadSections(): void {
     this.loading = true;
     this.sectionService.getAll().subscribe({
-      next: (sections) => {
-        this.sections = sections;
+      next: (page) => {
+        this.sections = page.content;
         this.loading = false;
       },
       error: () => {

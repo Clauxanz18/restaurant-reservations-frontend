@@ -15,6 +15,9 @@ export class RestaurantService {
   }
 
   update(restaurant: Partial<Restaurant>): Observable<Restaurant> {
-    return this.http.put<Restaurant>(`${this.baseUrl}/${environment.restaurantId}`, restaurant);
+    return this.http.put<Restaurant>(
+      `${environment.apiUrl}/staff/restaurants/${environment.restaurantId}`,
+      restaurant
+    );
   }
 }

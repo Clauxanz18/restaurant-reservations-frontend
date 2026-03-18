@@ -31,7 +31,7 @@
           <mat-icon>schedule</mat-icon>
           <div>
             <span class="detail-label">Time</span>
-            <span class="detail-value">{{ reservation.reservationTime }}</span>
+            <span class="detail-value">{{ reservation.startTime }}</span>
           </div>
         </div>
 
@@ -57,11 +57,11 @@
         <app-status-badge [status]="reservation.status"></app-status-badge>
       </div>
 
-      <div *ngIf="reservation.specialRequests" class="special-requests">
+      <div *ngIf="reservation.notes" class="special-requests">
         <mat-icon>notes</mat-icon>
         <div>
-          <span class="detail-label">Special Requests</span>
-          <span class="detail-value">{{ reservation.specialRequests }}</span>
+          <span class="detail-label">Notes</span>
+          <span class="detail-value">{{ reservation.notes }}</span>
         </div>
       </div>
     </mat-card-content>

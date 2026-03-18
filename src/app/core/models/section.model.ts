@@ -3,6 +3,4 @@ export interface Section {
   restaurantId: number;
   name: string;
   description: string;
-  createdAt: string;
-  updatedAt: string;
 }

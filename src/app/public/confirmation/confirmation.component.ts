@@ -70,9 +70,9 @@ export class ConfirmationComponent implements OnInit {
     dialogRef.afterClosed().subscribe(confirmed => {
       if (confirmed && this.reservation) {
         this.reservationService.cancel(this.reservation.confirmationCode).subscribe({
-          next: () => {
+          next: (updated) => {
             this.snackBar.open('Reservation cancelled successfully.', 'Close', { duration: 5000 });
-            this.reservation!.status = 'CANCELLED';
+            this.reservation = updated;
           },
           error: () => {}
         });

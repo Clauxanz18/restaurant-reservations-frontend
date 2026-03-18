@@ -25,7 +25,7 @@ export class ListViewComponent implements OnChanges, AfterViewInit {
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   @ViewChild(MatSort) sort!: MatSort;
 
-  displayedColumns = ['guestName', 'partySize', 'reservationTime', 'tableNumber', 'status', 'actions'];
+  displayedColumns = ['guestName', 'partySize', 'startTime', 'tableNumber', 'status', 'actions'];
   dataSource = new MatTableDataSource<Reservation>();
   selectedStatus = '';
 

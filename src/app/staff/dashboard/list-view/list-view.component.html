@@ -29,15 +29,15 @@
     </ng-container>
 
     <!-- Time -->
-    <ng-container matColumnDef="reservationTime">
+    <ng-container matColumnDef="startTime">
       <th mat-header-cell *matHeaderCellDef mat-sort-header>Time</th>
-      <td mat-cell *matCellDef="let r">{{ r.reservationTime }} - {{ r.endTime }}</td>
+      <td mat-cell *matCellDef="let r">{{ r.startTime }} - {{ r.endTime }}</td>
     </ng-container>
 
     <!-- Table -->
     <ng-container matColumnDef="tableNumber">
       <th mat-header-cell *matHeaderCellDef>Table</th>
-      <td mat-cell *matCellDef="let r">{{ r.tableId || '-' }}</td>
+      <td mat-cell *matCellDef="let r">{{ r.tableNumber || '-' }}</td>
     </ng-container>
 
     <!-- Status -->

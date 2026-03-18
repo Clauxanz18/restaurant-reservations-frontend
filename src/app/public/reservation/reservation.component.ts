@@ -4,7 +4,7 @@ import { Router } from '@angular/router';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { AvailabilityService } from '../../core/services/availability.service';
 import { ReservationService } from '../../core/services/reservation.service';
-import { AvailableSlot } from '../../core/models/reservation.model';
+import { TimeSlot } from '../../core/models/reservation.model';
 import { environment } from '../../../environments/environment';
 
 @Component({
@@ -18,8 +18,8 @@ export class ReservationComponent implements OnInit {
   slotForm!: FormGroup;
   detailsForm!: FormGroup;
 
-  availableSlots: AvailableSlot[] = [];
-  selectedSlot: AvailableSlot | null = null;
+  availableSlots: TimeSlot[] = [];
+  selectedSlot: TimeSlot | null = null;
   loadingSlots = false;
   submitting = false;
   today = new Date();
@@ -40,15 +40,14 @@ export class ReservationComponent implements OnInit {
     });
 
     this.slotForm = this.fb.group({
-      tableId: [null, Validators.required],
-      time: [null, Validators.required]
+      startTime: [null, Validators.required]
     });
 
     this.detailsForm = this.fb.group({
       guestName: ['', Validators.required],
       guestEmail: ['', [Validators.required, Validators.email]],
       guestPhone: ['', Validators.required],
-      specialRequests: ['']
+      notes: ['']
     });
   }
 
@@ -63,8 +62,8 @@ export class ReservationComponent implements OnInit {
 
     const dateStr = this.formatDate(date);
     this.availabilityService.getSlots(dateStr, partySize).subscribe({
-      next: (slots) => {
-        this.availableSlots = slots;
+      next: (response) => {
+        this.availableSlots = response.availableSlots;
         this.loadingSlots = false;
       },
       error: () => {
@@ -73,23 +72,11 @@ export class ReservationComponent implements OnInit {
     });
   }
 
-  selectSlot(slot: AvailableSlot): void {
+  selectSlot(slot: TimeSlot): void {
     this.selectedSlot = slot;
     this.slotForm.patchValue({
-      tableId: slot.tableId,
-      time: slot.time
+      startTime: slot.startTime
     });
-  }
-
-  get groupedSlots(): { time: string; slots: AvailableSlot[] }[] {
-    const groups = new Map<string, AvailableSlot[]>();
-    for (const slot of this.availableSlots) {
-      if (!groups.has(slot.time)) {
-        groups.set(slot.time, []);
-      }
-      groups.get(slot.time)!.push(slot);
-    }
-    return Array.from(groups.entries()).map(([time, slots]) => ({ time, slots }));
   }
 
   submitReservation(): void {
@@ -100,14 +87,13 @@ export class ReservationComponent implements OnInit {
 
     this.reservationService.create({
       restaurantId: environment.restaurantId,
-      tableId: this.slotForm.get('tableId')?.value,
       guestName: this.detailsForm.get('guestName')?.value,
       guestEmail: this.detailsForm.get('guestEmail')?.value,
       guestPhone: this.detailsForm.get('guestPhone')?.value,
       partySize: this.datePartyForm.get('partySize')?.value,
       reservationDate: date,
-      reservationTime: this.slotForm.get('time')?.value,
-      specialRequests: this.detailsForm.get('specialRequests')?.value
+      startTime: this.slotForm.get('startTime')?.value,
+      notes: this.detailsForm.get('notes')?.value
     }).subscribe({
       next: (reservation) => {
         this.submitting = false;

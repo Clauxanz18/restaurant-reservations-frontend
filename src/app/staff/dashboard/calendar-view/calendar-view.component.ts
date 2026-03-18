@@ -64,7 +64,7 @@ export class CalendarViewComponent implements OnChanges {
     this.positionedReservations = this.reservations
       .filter(r => r.status !== 'CANCELLED')
       .map(r => {
-        const resHour = this.parseTimeToDecimal(r.reservationTime);
+        const resHour = this.parseTimeToDecimal(r.startTime);
         const endHour = this.parseTimeToDecimal(r.endTime);
         const duration = endHour - resHour;
 

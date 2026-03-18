@@ -3,9 +3,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Reservation } from '../../../core/models/reservation.model';
-import { RestaurantTable } from '../../../core/models/table.model';
 import { ReservationService } from '../../../core/services/reservation.service';
-import { TableService } from '../../../core/services/table.service';
 import { environment } from '../../../../environments/environment';
 
 export interface ReservationDialogData {
@@ -21,9 +19,7 @@ export interface ReservationDialogData {
 })
 export class ReservationDialogComponent implements OnInit {
   form!: FormGroup;
-  tables: RestaurantTable[] = [];
   saving = false;
-  loadingTables = true;
   partySizes = Array.from({ length: 12 }, (_, i) => i + 1);
 
   get isEdit(): boolean {
@@ -35,39 +31,23 @@ export class ReservationDialogComponent implements OnInit {
     private dialogRef: MatDialogRef<ReservationDialogComponent>,
     @Inject(MAT_DIALOG_DATA) public data: ReservationDialogData,
     private reservationService: ReservationService,
-    private tableService: TableService,
     private snackBar: MatSnackBar
   ) {}
 
   ngOnInit(): void {
     this.buildForm();
-    this.loadTables();
   }
 
   private buildForm(): void {
     const r = this.data.reservation;
     this.form = this.fb.group({
       reservationDate: [r ? new Date(r.reservationDate + 'T00:00:00') : null, Validators.required],
-      reservationTime: [r?.reservationTime || '', [Validators.required, Validators.pattern(/^\d{2}:\d{2}$/)]],
+      startTime: [r?.startTime || '', [Validators.required, Validators.pattern(/^\d{2}:\d{2}$/)]],
       partySize: [r?.partySize || null, Validators.required],
       guestName: [r?.guestName || '', Validators.required],
       guestPhone: [r?.guestPhone || '', Validators.required],
       guestEmail: [r?.guestEmail || '', [Validators.required, Validators.email]],
-      tableId: [r?.tableId || null, Validators.required],
-      specialRequests: [r?.specialRequests || '']
-    });
-  }
-
-  private loadTables(): void {
-    this.tableService.getAll().subscribe({
-      next: (tables) => {
-        this.tables = tables.filter(t => t.isActive);
-        this.loadingTables = false;
-      },
-      error: () => {
-        this.snackBar.open('Failed to load tables', 'OK', { duration: 3000 });
-        this.loadingTables = false;
-      }
+      notes: [r?.notes || '']
     });
   }
 
@@ -100,11 +80,16 @@ export class ReservationDialogComponent implements OnInit {
       });
     } else {
       const payload = {
-        ...val,
+        restaurantId: environment.restaurantId,
+        guestName: val.guestName,
+        guestPhone: val.guestPhone,
+        guestEmail: val.guestEmail,
+        partySize: val.partySize,
         reservationDate: dateStr,
-        restaurantId: environment.restaurantId
+        startTime: val.startTime,
+        notes: val.notes
       };
-      this.reservationService.create(payload).subscribe({
+      this.reservationService.staffCreate(payload).subscribe({
         next: (result) => {
           this.snackBar.open('Reservation created', 'OK', { duration: 3000 });
           this.dialogRef.close(result);

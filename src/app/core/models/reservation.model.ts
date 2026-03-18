@@ -3,37 +3,40 @@ export type ReservationStatus = 'PENDING' | 'CONFIRMED' | 'SEATED' | 'COMPLETED'
 export interface Reservation {
   id: number;
   restaurantId: number;
-  tableId: number;
+  restaurantName: string;
+  tableNumber: string;
   guestName: string;
   guestEmail: string;
   guestPhone: string;
   partySize: number;
   reservationDate: string;
-  reservationTime: string;
+  startTime: string;
   endTime: string;
   status: ReservationStatus;
-  specialRequests: string;
+  notes: string;
   confirmationCode: string;
-  createdAt: string;
-  updatedAt: string;
+  createdOn: string;
 }
 
 export interface CreateReservationRequest {
   restaurantId: number;
-  tableId: number;
   guestName: string;
   guestEmail: string;
   guestPhone: string;
   partySize: number;
   reservationDate: string;
-  reservationTime: string;
-  specialRequests?: string;
+  startTime: string;
+  notes?: string;
 }
 
-export interface AvailableSlot {
-  tableId: number;
-  tableNumber: string;
-  sectionName: string;
-  capacity: number;
-  time: string;
+export interface TimeSlot {
+  startTime: string;
+  endTime: string;
+}
+
+export interface AvailabilityResponse {
+  restaurantId: number;
+  date: string;
+  partySize: number;
+  availableSlots: TimeSlot[];
 }

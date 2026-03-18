@@ -49,7 +49,7 @@
 
         <div *ngIf="loadingSlots" class="loading-container">
           <mat-spinner diameter="48"></mat-spinner>
-          <p>Finding available tables...</p>
+          <p>Finding available times...</p>
         </div>
 
         <div *ngIf="!loadingSlots && availableSlots.length === 0" class="no-slots">
@@ -62,21 +62,14 @@
         </div>
 
         <div *ngIf="!loadingSlots && availableSlots.length > 0" class="slots-container">
-          <div *ngFor="let group of groupedSlots" class="time-group">
-            <h3 class="time-label">{{ group.time }}</h3>
-            <div class="slot-grid">
-              <button *ngFor="let slot of group.slots"
-                      mat-raised-button
-                      class="slot-card"
-                      [class.selected]="selectedSlot === slot"
-                      (click)="selectSlot(slot)">
-                <span class="slot-table">Table {{ slot.tableNumber }}</span>
-                <span class="slot-section">{{ slot.sectionName }}</span>
-                <span class="slot-capacity">
-                  <mat-icon inline>people</mat-icon> Up to {{ slot.capacity }}
-                </span>
-              </button>
-            </div>
+          <div class="slot-grid">
+            <button *ngFor="let slot of availableSlots"
+                    mat-raised-button
+                    class="slot-card"
+                    [class.selected]="selectedSlot === slot"
+                    (click)="selectSlot(slot)">
+              <span class="slot-time">{{ slot.startTime }} - {{ slot.endTime }}</span>
+            </button>
           </div>
 
           <div class="step-actions">
@@ -122,8 +115,8 @@
         </mat-form-field>
 
         <mat-form-field appearance="outline" class="full-width">
-          <mat-label>Special Requests</mat-label>
-          <textarea matInput formControlName="specialRequests" rows="3"
+          <mat-label>Notes</mat-label>
+          <textarea matInput formControlName="notes" rows="3"
                     placeholder="Any dietary restrictions, celebrations, seating preferences..."></textarea>
           <mat-icon matPrefix>notes</mat-icon>
         </mat-form-field>

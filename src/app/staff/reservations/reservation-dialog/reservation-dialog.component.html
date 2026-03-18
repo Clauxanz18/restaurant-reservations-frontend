@@ -12,9 +12,9 @@
 
     <mat-form-field appearance="outline">
       <mat-label>Time (HH:mm)</mat-label>
-      <input matInput formControlName="reservationTime" placeholder="18:30">
-      <mat-error *ngIf="form.get('reservationTime')?.hasError('required')">Time is required</mat-error>
-      <mat-error *ngIf="form.get('reservationTime')?.hasError('pattern')">Use HH:mm format</mat-error>
+      <input matInput formControlName="startTime" placeholder="18:30">
+      <mat-error *ngIf="form.get('startTime')?.hasError('required')">Time is required</mat-error>
+      <mat-error *ngIf="form.get('startTime')?.hasError('pattern')">Use HH:mm format</mat-error>
     </mat-form-field>
 
     <mat-form-field appearance="outline">
@@ -45,19 +45,8 @@
     </mat-form-field>
 
     <mat-form-field appearance="outline">
-      <mat-label>Table</mat-label>
-      <mat-select formControlName="tableId">
-        <mat-option *ngIf="loadingTables" disabled>Loading tables...</mat-option>
-        <mat-option *ngFor="let table of tables" [value]="table.id">
-          Table {{ table.tableNumber }} (Capacity: {{ table.capacity }})
-        </mat-option>
-      </mat-select>
-      <mat-error *ngIf="form.get('tableId')?.hasError('required')">Table is required</mat-error>
-    </mat-form-field>
-
-    <mat-form-field appearance="outline">
-      <mat-label>Special Requests</mat-label>
-      <textarea matInput formControlName="specialRequests" rows="3"></textarea>
+      <mat-label>Notes</mat-label>
+      <textarea matInput formControlName="notes" rows="3"></textarea>
     </mat-form-field>
   </form>
 </mat-dialog-content>

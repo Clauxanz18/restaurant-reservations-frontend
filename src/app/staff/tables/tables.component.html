@@ -26,7 +26,7 @@
 
       <ng-container matColumnDef="sectionName">
         <th mat-header-cell *matHeaderCellDef>Section</th>
-        <td mat-cell *matCellDef="let t">{{ getSectionName(t.sectionId) }}</td>
+        <td mat-cell *matCellDef="let t">{{ t.sectionName || getSectionName(t.sectionId) }}</td>
       </ng-container>
 
       <ng-container matColumnDef="capacity">

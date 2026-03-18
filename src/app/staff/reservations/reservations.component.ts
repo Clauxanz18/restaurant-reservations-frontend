@@ -21,7 +21,7 @@ interface StatusTransition {
 export class ReservationsComponent implements OnInit {
   @ViewChild(MatPaginator) paginator!: MatPaginator;
 
-  displayedColumns = ['guestName', 'guestEmail', 'guestPhone', 'partySize', 'reservationDate', 'reservationTime', 'status', 'actions'];
+  displayedColumns = ['guestName', 'guestEmail', 'guestPhone', 'partySize', 'reservationDate', 'startTime', 'status', 'actions'];
   reservations: Reservation[] = [];
   totalElements = 0;
   pageSize = 20;

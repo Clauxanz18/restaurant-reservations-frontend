@@ -8,6 +8,4 @@ export interface Restaurant {
   openingTime: string;
   closingTime: string;
   defaultReservationDuration: number;
-  createdAt: string;
-  updatedAt: string;
 }
